@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ยืนยันการจองรถ | KhonKaen Superbike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;font-family:'Prompt',sans-serif;color:#fff;
+  background:linear-gradient(90deg,#000 0%,#8b8c80 35%,#9a1a16 55%,#a00000 70%,#8f0000 100%) fixed;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{padding:44px 0 0}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.logo{font-family:'Outfit',sans-serif;font-weight:700;font-size:21px;letter-spacing:.2em;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:36px;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.nav a{padding:3px 14px;border-radius:999px}
+.nav a.active{background:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.search{position:relative;width:210px}
+.search input{width:100%;height:25px;border:0;border-radius:999px;padding:0 30px 0 14px;font:13px 'Prompt',sans-serif;color:#222;background:#fff}
+.search input::placeholder{color:#c9c9c9;text-transform:uppercase}
+.search svg{position:absolute;right:10px;top:6px;width:13px;height:13px}
+
+h1{font-weight:600;font-size:clamp(36px,5vw,52px);line-height:1.15;margin:56px 0 6px 4px}
+.back{display:inline-block;margin:0 0 18px 6px;font-size:15px;color:#f0d8d8;text-decoration:underline;text-underline-offset:3px}
+
+/* Checkout layout */
+.checkout{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:18px}
+.card{background:#000;border-radius:32px;padding:26px 30px}
+.card h2{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;margin-bottom:18px}
+.card h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;font-size:15px;font-weight:600}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.t{display:block;font-size:14px;color:#d5d5d5;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=date],select,textarea{
+  width:100%;border:1px solid #3a3a3a;border-radius:14px;background:#161616;color:#fff;padding:11px 14px;font:16px 'Prompt',sans-serif;
+}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:1px}
+input[aria-invalid=true]{border-color:#ff6b6b}
+.err{display:none;color:#ff9a9a;font-size:13px;margin-top:4px}
+input[aria-invalid=true]~.err{display:block}
+.hp{position:absolute;left:-9999px;opacity:0}
+select{color-scheme:dark}
+input[type=date]{color-scheme:dark}
+
+/* Option cards (radio) */
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #3a3a3a;border-radius:18px;background:#101010;cursor:pointer}
+.opt input{margin-top:5px;accent-color:#e11d2a;width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:#fff;background:#1a1a1a}
+.opt:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.opt b{display:block;font-weight:500;font-size:17px}
+.opt small{display:block;color:#bdbdbd;font-size:13.5px;margin-top:2px;line-height:1.5}
+.opt .amt{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:10px}
+.plans{display:none;margin-top:12px}
+.plans.show{display:grid;gap:10px}
+.note{font-size:13.5px;color:#bdbdbd;line-height:1.6}
+
+/* Summary */
+.summary{position:sticky;top:20px;background:#000;border-radius:32px;padding:24px 26px}
+.summary h2{font-size:21px;font-weight:600;margin-bottom:16px}
+.thumb{height:170px;border-radius:22px;background:#2a2a2a var(--img) center/cover;margin-bottom:14px}
+.summary .name{font-size:19px;font-weight:600;line-height:1.35}
+.summary .sub{font-size:14px;color:#bdbdbd;margin-top:2px}
+.lines{margin:16px 0;border-top:1px solid #333;border-bottom:1px solid #333;padding:12px 0;font-size:15px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.lines span:first-child{color:#cfcfcf}
+.free{color:#5df06f}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:600;margin-bottom:16px}
+.total strong{font-size:26px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cfcfcf;line-height:1.5;margin-bottom:14px}
+.agree input{accent-color:#e11d2a;margin-top:3px;width:17px;height:17px;flex:none}
+.confirm{width:100%;height:56px;border:0;border-radius:999px;background:#03d119;color:#111;font:600 19px 'Prompt',sans-serif;cursor:pointer}
+.confirm:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:14.5px;min-height:20px}
+.msg.err2{color:#ff9a9a}
+.perks{margin-top:16px;font-size:13px;color:#bdbdbd;line-height:1.7}
+
+/* Success */
+.done{display:none;background:#000;border-radius:32px;padding:44px 30px;text-align:center;max-width:620px;margin:0 auto}
+.done .ok{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#03d119;color:#111;font-size:34px;margin-bottom:16px}
+.done h2{font-size:28px;margin-bottom:8px}
+.done p{color:#d0d0d0;line-height:1.7}
+.ref{display:inline-block;margin:16px 0;padding:8px 20px;border:1px solid #fff;border-radius:999px;font-weight:600;letter-spacing:.06em}
+.done .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.done .btns a{padding:12px 26px;border-radius:999px;background:#222;font-weight:500}
+.done .btns a.p{background:#fff;color:#000}
+
+@media (max-width:960px){
+  .checkout{grid-template-columns:1fr}
+  .summary{position:static;order:-1}
+}
+@media (max-width:560px){
+  .site-header{padding-top:28px}
+  .site-header .wrap{flex-direction:column;align-items:flex-start}
+  .search{width:100%}
+  .nav{gap:10px}
+  h1{margin-top:36px}
+  .card{padding:22px 18px;border-radius:26px}
+  .row2{grid-template-columns:1fr}
+  .opt{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.linemsg{white-space:pre-wrap;text-align:left;background:#111;border:1px solid #333;border-radius:16px;padding:14px 16px;margin:14px 0;font:14px/1.6 Prompt,sans-serif;color:#eee}
+.done .hint{font-size:14px;margin-top:14px}
+/* ===== พื้นหลัง / header / footer (ใช้ร่วมกันทุกหน้า — แก้แล้วต้องแก้ให้ครบทุกไฟล์ .html) ===== */
+:root{--shade:0}
+html{background:#060606}
+body{margin:0;font:400 16px/1.55 Prompt,sans-serif;color:#fff;min-height:100vh;
+ background:linear-gradient(rgba(0,0,0,var(--shade)),rgba(0,0,0,var(--shade))),url(images/bg.jpg) center/cover no-repeat fixed #060606}
+/* --shade: ใส่ภาพพื้นหลังจริงที่ images/bg.jpg แล้วเปลี่ยนเป็น .55 เพื่อทำให้ภาพมืดลง (ภาพที่ให้มาจางลงในตัวแล้ว) */
+#site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 0 34px 34px;margin-bottom:22px}
+#site-header .in{max-width:1180px;margin:0 auto;padding:30px 20px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#site-header .brand{font:700 25px Prompt,sans-serif;letter-spacing:.2em;text-decoration:none;margin-right:auto;color:#fff}
+#site-header nav{display:flex;gap:6px}
+#site-header nav a{padding:3px 16px;border:2px solid transparent;border-radius:22px;font-size:17px;font-weight:500;letter-spacing:.04em;text-decoration:none;color:#fff}
+#site-header nav a.on{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+#site-header .sr{display:flex;align-items:center;background:#fff;border-radius:20px;padding:0 10px 0 14px;width:210px}
+#site-header .sr input{border:0;background:none;padding:6px 0;width:100%;outline:0;color:#222;font-size:14px;letter-spacing:.08em}
+#site-header .sr input::placeholder{color:#bdb6b4}
+#site-header .sr button{border:0;background:none;cursor:pointer;display:flex;padding:0}
+#site-footer{background:#060606;margin-top:40px;padding:64px 0 90px;color:#cfcfcf}
+#site-footer .foot{max-width:1140px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px;text-align:center;font-size:14px}
+#site-footer h4{font-size:17px;font-weight:600;color:#fff;margin:8px 0 18px}
+#site-footer ul{list-style:none;margin:0;padding:0}
+#site-footer li{margin-bottom:11px;line-height:1.5}
+#site-footer li::before{content:"›";color:#d0222b;font-weight:700;margin-right:10px}
+#site-footer .contact li::before{content:none}
+#site-footer a{color:inherit;text-decoration:none}#site-footer a:hover{color:#fff}
+#site-footer .contact svg{width:14px;height:14px;fill:#d0222b;vertical-align:-2px;margin-right:8px}
+#site-footer .logo img{width:150px;height:auto}
+#site-footer .about h4{margin:18px 0 12px}
+#site-footer .about p{line-height:1.7;font-size:13.5px;padding:0 14px;margin:0}
+.to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:#000;border:1px solid #333;color:#fff;font-size:20px;cursor:pointer;display:none;z-index:60}
+@media(max-width:900px){#site-footer .foot{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#site-header{position:static}#site-header .sr{width:100%}#site-header .brand{font-size:20px}}
+@media(max-width:560px){#site-footer .foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="booking">
+
+<header id="site-header"></header>
+
+<main class="wrap">
+  <h1>ยืนยันการจองรถ</h1>
+  <a class="back" id="backLink" href="detail.html">‹ กลับไปหน้ารายละเอียดรถ</a>
+
+  <div class="checkout" id="checkout">
+    <form class="steps" id="bookForm" novalidate>
+      <!-- 1 -->
+      <section class="card" aria-labelledby="s1">
+        <h2 id="s1"><span class="n">1</span>ข้อมูลผู้จอง</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="t" for="name">ชื่อ-นามสกุล *</label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+            <p class="err">กรุณากรอกชื่อ-นามสกุล</p>
+          </div>
+          <div class="field">
+            <label class="t" for="phone">เบอร์โทร *</label>
+            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="08x-xxx-xxxx" required>
+            <p class="err">กรุณากรอกเบอร์โทรให้ถูกต้อง</p>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="t" for="line">LINE ID (ถ้ามี)</label>
+          <input type="text" id="line" name="line" maxlength="60">
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="card" aria-labelledby="s2">
+        <h2 id="s2"><span class="n">2</span>วิธีชำระเงิน</h2>
+        <div class="opts" role="radiogroup" aria-labelledby="s2">
+          <label class="opt">
+            <input type="radio" name="pay" value="cash" checked>
+            <span><b>เงินสด</b><small>ชำระเต็มจำนวนตอนรับรถ</small></span>
+            <span class="amt" id="cashAmt">—</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="pay" value="finance">
+            <span><b>จัดไฟแนนซ์</b><small>ไฟแนนซ์กรุงศรี ผ่อน 48 งวด · โปรโมชั่นสำหรับจัดไฟแนนซ์เท่านั้น</small></span>
+          </label>
+        </div>
+        <div class="plans" id="plans" role="radiogroup" aria-label="เลือกยอดดาวน์"></div>
+        <p class="note" id="finNote" style="display:none;margin-top:12px">รุ่นนี้ยังไม่มีตารางผ่อนในระบบ ทีมงานจะแจ้งยอดดาวน์และค่างวดให้ทางโทรศัพท์</p>
+      </section>
+
+      <!-- 3 -->
+      <section class="card" aria-labelledby="s3">
+        <h2 id="s3"><span class="n">3</span>การรับรถ</h2>
+        <div class="opts" role="radiogroup" aria-labelledby="s3">
+          <label class="opt">
+            <input type="radio" name="delivery" value="pickup" checked>
+            <span><b>รับรถที่ร้าน</b><small>168 ต.ในเมือง อ.เมือง จ.ขอนแก่น · เปิดทุกวัน 09.00 - 20.00 น.</small></span>
+            <span class="amt free">ฟรี</span>
+          </label>
+          <label class="opt">
+            <input type="radio" name="delivery" value="home">
+            <span><b>ส่งถึงหน้าบ้านทั่วประเทศ</b><small>ทีมงานจะแจ้งค่าขนส่งตามระยะทางตอนยืนยัน</small></span>
+          </label>
+        </div>
+        <div class="row2" style="margin-top:16px">
+          <div class="field" style="margin-bottom:0">
+            <label class="t" for="date">วันที่สะดวกรับรถ / เข้าร้าน</label>
+            <input type="date" id="date" name="date">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label class="t" for="time">ช่วงเวลา</label>
+            <select id="time" name="time">
+              <option value="">ไม่ระบุ</option>
+              <option>09.00 - 12.00 น.</option>
+              <option>12.00 - 16.00 น.</option>
+              <option>16.00 - 20.00 น.</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="addrBox" style="display:none;margin:16px 0 0">
+          <label class="t" for="addr">ที่อยู่สำหรับจัดส่ง</label>
+          <textarea id="addr" name="addr" maxlength="300"></textarea>
+        </div>
+        <div class="field" style="margin:16px 0 0">
+          <label class="t" for="note">หมายเหตุถึงทีมงาน (ถ้ามี)</label>
+          <textarea id="note" name="note" maxlength="300"></textarea>
+        </div>
+      </section>
+
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </form>
+
+    <!-- สรุปรายการ -->
+    <aside class="summary" aria-labelledby="sumT">
+      <h2 id="sumT">สรุปการจอง</h2>
+      <div class="thumb" id="thumb" role="img" aria-label="รูปรถ"></div>
+      <p class="name" id="bikeName">—</p>
+      <p class="sub" id="bikeSub"></p>
+      <div class="lines">
+        <div><span>ราคาเงินสด</span><span id="lPrice">—</span></div>
+        <div><span>วิธีชำระเงิน</span><span id="lPay">เงินสด</span></div>
+        <div id="lDownRow" style="display:none"><span>เงินดาวน์</span><span id="lDown"></span></div>
+        <div id="lInstRow" style="display:none"><span>ผ่อนต่อเดือน</span><span id="lInst"></span></div>
+        <div><span>ค่าจัดส่ง</span><span id="lShip" class="free">ฟรี (รับที่ร้าน)</span></div>
+      </div>
+      <div class="total"><span id="totalLabel">ยอดชำระ</span><strong id="total">—</strong></div>
+
+      <label class="agree">
+        <input type="checkbox" id="agree" form="bookForm">
+        <span>ยืนยันว่าข้อมูลถูกต้อง และรับทราบว่านี่เป็นการแจ้งความประสงค์จอง ทีมงานจะติดต่อกลับเพื่อยืนยันและแจ้งขั้นตอนชำระมัดจำ</span>
+      </label>
+      <button type="submit" class="confirm" id="confirmBtn" form="bookForm">ยืนยันการจอง</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="perks">✅ แถมฟรี เช็ครถ 19 รายการก่อนส่งมอบ<br>✅ แถมฟรี ประกันรถหาย 1 ปี<br>✅ แถมฟรี เปลี่ยนถ่ายน้ำมันเครื่องใหม่</p>
+    </aside>
+  </div>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>ส่งคำขอจองเรียบร้อยแล้ว</h2>
+    <p>ทีมงานจะติดต่อกลับทางโทรศัพท์โดยเร็วที่สุด<br>กรุณาเก็บเลขอ้างอิงนี้ไว้</p>
+    <div class="ref" id="refNo"></div>
+    <p id="doneBike"></p>
+    <pre class="linemsg" id="lineMsg"></pre>
+    <div class="btns"><a class="p" id="lineBtn" href="#" target="_blank" rel="noopener">เปิด Line (แท็บใหม่)</a><a id="copyBtn" href="#">คัดลอกข้อความ</a></div>
+    <p class="hint">ส่งข้อความนี้ใน Line เพื่อยืนยันการจอง หน้านี้จะอยู่ต่อ คัดลอกไว้ได้ก่อน</p>
+    <div class="btns"><a class="p" href="bike.html">ดูรถคันอื่น</a><a href="index.html">กลับหน้าแรก</a></div>
+  </section>
+</main>
+<div style="height:60px"></div>
+<footer id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+// ---------- 1) หารถจาก ?id=  (ข้อมูลอยู่ใน js/data.js) ----------
+const id = new URLSearchParams(location.search).get('id');
+const bike = B.find(b => b.id == id) || B[0];
+const plans = bike.fin || [];               // ตารางไฟแนนซ์ (ถ้ารถคันนั้นมี)
+const g = x => document.getElementById(x);
+const form = g('bookForm');
+const v = name => form.elements[name].value;
+const money = n => n ? n.toLocaleString('th-TH') + ' บาท' : 'สอบถามทีมงาน';
+
+// ---------- 2) ใส่ข้อมูลรถในหน้า ----------
+g('bikeName').textContent = bike.br + ' ' + bike.m;
+g('bikeSub').textContent = 'ปี ' + bike.y + ' · ไมล์ ' + bike.km;
+g('thumb').style.setProperty('--img', "url('images/" + bike.id + ".jpg')");
+g('cashAmt').textContent = g('lPrice').textContent = money(bike.p);
+g('backLink').href = 'detail.html?id=' + bike.id;
+g('date').min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+g('plans').innerHTML = plans.map((p, i) =>
+  '<label class="opt"><input type="radio" name="plan" value="' + i + '"' + (i == 0 ? ' checked' : '') + '>' +
+  '<span><b>ดาวน์ ' + p.pct + '% · ' + money(p.down) + '</b><small>ยอดจัด ' + p.loan.toLocaleString('th-TH') +
+  ' · ผ่อน ' + p.inst.toLocaleString('th-TH') + '* x 48 งวด</small></span></label>').join('');
+
+// ---------- 3) อัปเดตสรุปทุกครั้งที่เลือกตัวเลือก ----------
+function update() {
+  const finance = v('pay') == 'finance';
+  const home = v('delivery') == 'home';
+  const plan = finance && plans.length ? plans[v('plan')] : null;
+
+  g('plans').classList.toggle('show', !!plan);
+  g('finNote').style.display = finance && !plans.length ? 'block' : 'none';
+  g('addrBox').style.display = home ? 'block' : 'none';
+  g('lPay').textContent = finance ? 'จัดไฟแนนซ์' : 'เงินสด';
+  g('lShip').textContent = home ? 'แจ้งภายหลัง' : 'ฟรี (รับที่ร้าน)';
+  g('lShip').className = home ? '' : 'free';
+  g('lDownRow').style.display = g('lInstRow').style.display = plan ? 'flex' : 'none';
+  g('totalLabel').textContent = plan ? 'ยอดดาวน์' : 'ยอดชำระ';
+  if (plan) {
+    g('lDown').textContent = g('total').textContent = money(plan.down);
+    g('lInst').textContent = plan.inst.toLocaleString('th-TH') + '* x 48 งวด';
+  } else {
+    g('total').textContent = money(bike.p);
+  }
+}
+form.addEventListener('change', update);
+update();
+
+// ---------- 4) กดยืนยันการจอง ----------
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = g('msg');
+  const error = text => { msg.textContent = text; msg.className = 'msg err2'; };
+  msg.textContent = ''; msg.className = 'msg';
+
+  const badName = !v('name').trim();
+  const badPhone = !/^[0-9+\-\s]{9,15}$/.test(v('phone').trim());
+  form.elements.name.setAttribute('aria-invalid', badName);
+  form.elements.phone.setAttribute('aria-invalid', badPhone);
+  if (badName || badPhone) return;
+  if (!g('agree').checked) return error('กรุณาติ๊กยืนยันข้อมูลก่อนส่ง');
+
+  const url = typeof SHEET_URL !== 'undefined' ? SHEET_URL : '';   // มาจาก js/config.js
+  if (!url.endsWith('/exec')) return error('ยังไม่ได้ใส่ SHEET_URL ใน js/config.js (ต้องเป็นลิงก์ที่ลงท้าย /exec)');
+
+  const plan = v('pay') == 'finance' && plans.length ? plans[v('plan')] : null;
+  const data = {
+    bikeId: bike.id, bikeName: bike.br + ' ' + bike.m,
+    name: v('name').trim(), phone: v('phone').trim(), line: v('line').trim(),
+    pay: v('pay') == 'finance' ? 'จัดไฟแนนซ์' : 'เงินสด',
+    plan: plan ? 'ดาวน์ ' + plan.pct + '% (' + plan.down.toLocaleString('th-TH') + ') ยอดจัด ' + plan.loan.toLocaleString('th-TH') + ' ผ่อน ' + plan.inst.toLocaleString('th-TH') + ' x48' : '',
+    amount: plan ? money(plan.down) + ' (ดาวน์)' : money(bike.p),
+    delivery: v('delivery') == 'home' ? 'ส่งถึงบ้าน' : 'รับที่ร้าน',
+    addr: v('delivery') == 'home' ? v('addr').trim() : '',
+    date: v('date'), time: v('time'), note: v('note').trim(),
+    website: v('website')                                           // ช่องดักบอท ต้องว่าง
+  };
+
+  g('confirmBtn').disabled = true;
+  msg.textContent = 'กำลังส่งข้อมูล...';
+  try {
+    const res = await fetch(url, { method: 'POST', body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'สคริปต์ปฏิเสธข้อมูล');
+    showDone(out.no, out.at, data);
+  } catch (err) {
+    error('ส่งไม่สำเร็จ (' + err.message + ') กรุณาลองใหม่ หรือโทร 081-608-6376');
+    g('confirmBtn').disabled = false;
+  }
+});
+
+// ---------- 5) หน้าสำเร็จ + ข้อความสำหรับส่ง Line ----------
+function showDone(no, at, d) {
+  const text = [
+    'จองรถ ขอนแก่นซุปเปอร์ไบค์',
+    'เลขที่จอง: ' + no,
+    'รถ: ' + d.bikeName,
+    'ชื่อ: ' + d.name + ' โทร: ' + d.phone,
+    'วันที่จอง: ' + at,
+    'ชำระ: ' + d.pay + ' ' + (d.plan || d.amount),
+    'รับรถ: ' + d.delivery + (d.addr ? ' — ' + d.addr : ''),
+    'นัด: ' + ([d.date, d.time].filter(Boolean).join(' ') || 'ยังไม่ระบุ'),
+    d.note ? 'หมายเหตุ: ' + d.note : ''
+  ].filter(Boolean).join('\n');
+  const oa = typeof LINE_OA !== 'undefined' ? LINE_OA : '@kksuperbike';
+
+  g('checkout').style.display = 'none';
+  g('refNo').textContent = no;
+  g('doneBike').textContent = d.bikeName;
+  g('lineMsg').textContent = text;
+  g('lineBtn').href = 'https://line.me/R/oaMessage/' + oa + '/?' + encodeURIComponent(text);
+  g('copyBtn').onclick = async ev => {
+    ev.preventDefault();
+    try { await navigator.clipboard.writeText(text); g('copyBtn').textContent = 'คัดลอกแล้ว ✓'; }
+    catch (_) { g('copyBtn').textContent = 'คัดลอกไม่ได้ ให้เลือกข้อความด้านบนแล้วคัดลอกเอง'; }
+  };
+  g('done').style.display = 'block';
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ค้นหาใน header: กด Enter ไปหน้ารถทั้งหมด
+document.querySelector('#site-header input').addEventListener('keydown', e => { if (e.key == 'Enter') location.href = 'bike.html?q=' + encodeURIComponent(g('q').value); });
+</script>
+</body>
+</html>
