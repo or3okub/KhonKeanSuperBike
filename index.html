@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าแรก | ขอนแก่นซุปเปอร์ไบค์</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>:root{--ink:#fff;--mut:#c9c3c0;--red:#d8232a;--pan:rgba(0,0,0,.86);--line:#1fc400;box-sizing:border-box}
+
+/* base */
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+a{color:inherit}button,input,select{font:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.pan{background:var(--pan);border-radius:36px;padding:28px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.15;margin:0 0 14px;font-weight:600}
+h2{font-size:clamp(28px,4vw,46px);margin:8px 0 18px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.tag{border:1px solid #fff;border-radius:20px;padding:2px 14px;font-size:14px}
+.btn{display:inline-block;border:0;border-radius:24px;padding:8px 22px;font-weight:600;cursor:pointer;text-decoration:none;color:#fff;background:#1c1c1c}
+.btn.g{background:var(--line);color:#001a00}.btn.b{background:#04a0d4;color:#00121a}.btn.r{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+#featured{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){#featured{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){#featured{grid-template-columns:1fr}}
+a.card{text-decoration:none;background:#0c0c0c;border-radius:28px;overflow:hidden;cursor:pointer;border:1px solid #2a2a2a;text-align:left;color:inherit;padding:0;display:block;width:100%}
+.card:hover{border-color:#fff}
+.card img{width:100%;aspect-ratio:3/1.1;object-fit:cover;display:block}
+.card .i{padding:14px 18px 18px}
+.card small{color:var(--mut);display:block}
+.card b{font:800 20px/1.2 Unbounded,Prompt,sans-serif;display:block;margin:2px 0 10px}
+.st{float:right;font-size:12px;border-radius:12px;padding:0 10px;background:#0a6b1a}
+.st.r{background:#a86a00}.st.s{background:#2a4a8a}
+select,.f input{background:#161616;color:#fff;border:1px solid #444;border-radius:14px;padding:8px 12px;width:100%}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;gap:28px;align-items:center}
+.two>img{width:100%;border-radius:26px;display:block}
+.pill{display:inline-block;background:#1b1d18;border-radius:22px;padding:4px 20px;font-weight:600;margin-bottom:14px}
+.f{display:grid;gap:12px;max-width:520px}
+.f label{font-size:14px;color:var(--mut)}
+.ok{background:#0b2a10;border:1px solid #1fc400;border-radius:18px;padding:14px 18px;margin-top:14px}
+@media(max-width:780px){.hero,.two,.det{grid-template-columns:1fr}.hero div{padding:0 22px 24px}.hero img{-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.pan{padding:20px;border-radius:28px}}
+@media(prefers-reduced-motion:no-preference){main>section{animation:in .35s}@keyframes in{from{opacity:.0}}}
+/* home */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding:0;overflow:hidden}
+.hero img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}
+.hero div{padding:28px 32px 28px 0}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.brands a{display:block;text-align:center;text-decoration:none;background:#141414;border:1px solid #333;border-radius:20px;color:#fff;padding:26px 8px;font:800 17px Unbounded,sans-serif;cursor:pointer}
+.brands a:hover{background:var(--red)}
+/* ===== พื้นหลัง / header / footer (ใช้ร่วมกันทุกหน้า — แก้แล้วต้องแก้ให้ครบทุกไฟล์ .html) ===== */
+:root{--shade:0}
+html{background:#060606}
+body{margin:0;font:400 16px/1.55 Prompt,sans-serif;color:#fff;min-height:100vh;
+ background:linear-gradient(rgba(0,0,0,var(--shade)),rgba(0,0,0,var(--shade))),url(images/bg.jpg) center/cover no-repeat fixed #060606}
+/* --shade: ใส่ภาพพื้นหลังจริงที่ images/bg.jpg แล้วเปลี่ยนเป็น .55 เพื่อทำให้ภาพมืดลง (ภาพที่ให้มาจางลงในตัวแล้ว) */
+#site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 0 34px 34px;margin-bottom:22px}
+#site-header .in{max-width:1180px;margin:0 auto;padding:30px 20px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#site-header .brand{font:700 25px Prompt,sans-serif;letter-spacing:.2em;text-decoration:none;margin-right:auto;color:#fff}
+#site-header nav{display:flex;gap:6px}
+#site-header nav a{padding:3px 16px;border:2px solid transparent;border-radius:22px;font-size:17px;font-weight:500;letter-spacing:.04em;text-decoration:none;color:#fff}
+#site-header nav a.on{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+#site-header .sr{display:flex;align-items:center;background:#fff;border-radius:20px;padding:0 10px 0 14px;width:210px}
+#site-header .sr input{border:0;background:none;padding:6px 0;width:100%;outline:0;color:#222;font-size:14px;letter-spacing:.08em}
+#site-header .sr input::placeholder{color:#bdb6b4}
+#site-header .sr button{border:0;background:none;cursor:pointer;display:flex;padding:0}
+#site-footer{background:#060606;margin-top:40px;padding:64px 0 90px;color:#cfcfcf}
+#site-footer .foot{max-width:1140px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px;text-align:center;font-size:14px}
+#site-footer h4{font-size:17px;font-weight:600;color:#fff;margin:8px 0 18px}
+#site-footer ul{list-style:none;margin:0;padding:0}
+#site-footer li{margin-bottom:11px;line-height:1.5}
+#site-footer li::before{content:"›";color:#d0222b;font-weight:700;margin-right:10px}
+#site-footer .contact li::before{content:none}
+#site-footer a{color:inherit;text-decoration:none}#site-footer a:hover{color:#fff}
+#site-footer .contact svg{width:14px;height:14px;fill:#d0222b;vertical-align:-2px;margin-right:8px}
+#site-footer .logo img{width:150px;height:auto}
+#site-footer .about h4{margin:18px 0 12px}
+#site-footer .about p{line-height:1.7;font-size:13.5px;padding:0 14px;margin:0}
+.to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:#000;border:1px solid #333;color:#fff;font-size:20px;cursor:pointer;display:none;z-index:60}
+@media(max-width:900px){#site-footer .foot{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#site-header{position:static}#site-header .sr{width:100%}#site-header .brand{font-size:20px}}
+@media(max-width:560px){#site-footer .foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="index">
+<header id="site-header"></header>
+<main class="w">
+<section class="pan hero"><img src="images/hero.jpg" alt="บิ๊กไบค์มือสอง"><div><h1>รถบิ๊กไบค์มือสองสภาพนางฟ้า</h1><p>จำหน่าย รับซื้อ ปิดไฟแนนซ์ แลกเทิร์น บิ๊กไบค์มือสองทุกรุ่น บริการถึงหน้าบ้าน ทั่วประเทศ</p><div class="tags" style="padding:0"><span class="tag">ประสบการณ์ 9+ปี</span><span class="tag">จำหน่ายแล้วกว่า 1,000 คัน</span><span class="tag">รถพร้อมขาย 100 คัน+</span></div><a class="btn" href="bike.html">ดูรถทั้งหมด ›</a></div></section>
+<section class="grid" id="featured" style="margin-bottom:22px"></section>
+<section><span class="pill">ค่ายรถที่เรามีจำหน่าย</span><div class="pan brands" id="brands"></div></section>
+<section class="pan two" id="about"><img src="images/owner.jpg" alt="คุณนัท ผู้ก่อตั้งและ CEO"><div><span class="pill">ทำไมต้องเลือกซื้อรถที่ร้านขอนแก่นซุปเปอร์ไบค์</span><p style="font-size:19px">ขอนแก่นซุปเปอร์ไบค์ (KK Superbike) ศูนย์รวมบิ๊กไบค์มือสองขอนแก่นคุณภาพดี ดำเนินธุรกิจมามากกว่า 9 ปี จำหน่ายรถไปแล้วกว่า 1,000 คัน ทุกคันผ่านการคัดเลือกด้วยตัวเองจากคุณนัท ผู้ก่อตั้งและ CEO พร้อมบริการจัดไฟแนนซ์ครบวงจรและจัดส่งฟรีถึงบ้านทั่วประเทศ เพื่อให้ลูกค้าทุกคนได้รถบิ๊กไบค์มือสองที่มั่นใจได้ในคุณภาพและความคุ้มค่า</p><a class="btn g" href="https://line.me/R/ti/p/@kksuperbike">Line : @kksuperbike</a></div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+/* รถแนะนำหน้าแรก: รถพร้อมขาย 6 คันแรกใน data.js (เปลี่ยนเลข 6 ได้) */
+$('#featured').innerHTML=B.filter(b=>b.st=='a').slice(0,6).map(card).join('');
+$('#brands').innerHTML=brands.filter(x=>x&&x.trim()&&x.trim()!='-').map(x=>`<a href="bike.html?brand=${x}">${x.toUpperCase()}</a>`).join('')+'<a href="bike.html">และอื่นๆ..</a>';
+</script>
+</body></html>

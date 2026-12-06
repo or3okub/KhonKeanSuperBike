@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกี่ยวกับเรา / ติดต่อเรา | ขอนแก่นซุปเปอร์ไบค์</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--mut:#c9c3c0}
+*{box-sizing:border-box}
+a{color:inherit}button,input,select{font:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.banner img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.pill{display:table;margin:34px auto 22px;background:rgba(22,24,20,.82);border-radius:24px;padding:6px 24px;font-size:17px;font-weight:600}
+/* หน้าติดต่อเรา: รูปซ้อนกันวางตำแหน่งแบบ absolute (จอเล็กจะเรียงต่อกัน) */
+.stage{position:relative;width:1022px;height:590px;margin:0 auto 20px;color:#111}
+.stage>*{position:absolute}
+.cardbg{left:62px;top:31px;width:924px;height:511px;background:#c8d0da;border-radius:36px}
+.shop{border-radius:26px;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.s1{left:0;top:0;width:367px;height:204px}
+.s2{left:222px;top:121px;width:368px;height:204px}
+.s3{left:430px;top:258px;width:367px;height:204px}
+.intro{left:366px;top:50px;width:620px;text-align:center;font-size:19px;font-weight:600;line-height:1.55;margin:0}
+.info{left:590px;top:119px;width:386px;background:rgba(95,100,108,.88);border-radius:28px;padding:14px 18px;color:#fff;font-size:18px;font-weight:600;line-height:1.5;margin:0;list-style:none}
+.info li{display:flex;gap:10px;align-items:flex-start;margin:2px 0}
+.info svg{flex:none;width:28px;height:28px;fill:#111;margin-top:2px}
+.info span{flex:1;text-align:right;letter-spacing:.03em}
+.cta{left:88px;top:405px;display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
+.cta h3{margin:0;font-size:28px;display:block}
+.cta .line{display:flex;align-items:center;gap:10px;font-size:22px}
+.cta a{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,#000,#333);color:#8be56b;border-radius:30px;padding:6px 20px 6px 12px;text-decoration:none}
+.cta a svg{width:32px;height:32px}
+.mapbox{left:655px;top:370px;width:367px;height:217px;border-radius:22px;overflow:hidden;background:#ddd url(images/map.jpg) center/cover;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:1060px){.stage{width:100%;height:auto;display:flex;flex-direction:column;gap:16px;padding:0}.stage>*{position:static}.cardbg{display:none}.shop{width:100%!important;height:auto!important;aspect-ratio:16/9}.intro,.info,.cta,.mapbox{width:100%;background-color:rgba(200,208,218,.95)}.intro{padding:16px;border-radius:24px}.info{background:rgba(95,100,108,.95)}.cta{padding:16px;border-radius:24px;background:#c8d0da;flex-wrap:wrap}.mapbox{height:260px}}
+
+/* ===== พื้นหลัง / header / footer (ใช้ร่วมกันทุกหน้า — แก้แล้วต้องแก้ให้ครบทุกไฟล์ .html) ===== */
+:root{--shade:0}
+html{background:#060606}
+body{margin:0;font:400 16px/1.55 Prompt,sans-serif;color:#fff;min-height:100vh;
+ background:linear-gradient(rgba(0,0,0,var(--shade)),rgba(0,0,0,var(--shade))),url(images/bg.jpg) center/cover no-repeat fixed #060606}
+/* --shade: ใส่ภาพพื้นหลังจริงที่ images/bg.jpg แล้วเปลี่ยนเป็น .55 เพื่อทำให้ภาพมืดลง (ภาพที่ให้มาจางลงในตัวแล้ว) */
+#site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 0 34px 34px;margin-bottom:22px}
+#site-header .in{max-width:1180px;margin:0 auto;padding:30px 20px 22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#site-header .brand{font:700 25px Prompt,sans-serif;letter-spacing:.2em;text-decoration:none;margin-right:auto;color:#fff}
+#site-header nav{display:flex;gap:6px}
+#site-header nav a{padding:3px 16px;border:2px solid transparent;border-radius:22px;font-size:17px;font-weight:500;letter-spacing:.04em;text-decoration:none;color:#fff}
+#site-header nav a.on{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+#site-header .sr{display:flex;align-items:center;background:#fff;border-radius:20px;padding:0 10px 0 14px;width:210px}
+#site-header .sr input{border:0;background:none;padding:6px 0;width:100%;outline:0;color:#222;font-size:14px;letter-spacing:.08em}
+#site-header .sr input::placeholder{color:#bdb6b4}
+#site-header .sr button{border:0;background:none;cursor:pointer;display:flex;padding:0}
+#site-footer{background:#060606;margin-top:40px;padding:64px 0 90px;color:#cfcfcf}
+#site-footer .foot{max-width:1140px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:28px;text-align:center;font-size:14px}
+#site-footer h4{font-size:17px;font-weight:600;color:#fff;margin:8px 0 18px}
+#site-footer ul{list-style:none;margin:0;padding:0}
+#site-footer li{margin-bottom:11px;line-height:1.5}
+#site-footer li::before{content:"›";color:#d0222b;font-weight:700;margin-right:10px}
+#site-footer .contact li::before{content:none}
+#site-footer a{color:inherit;text-decoration:none}#site-footer a:hover{color:#fff}
+#site-footer .contact svg{width:14px;height:14px;fill:#d0222b;vertical-align:-2px;margin-right:8px}
+#site-footer .logo img{width:150px;height:auto}
+#site-footer .about h4{margin:18px 0 12px}
+#site-footer .about p{line-height:1.7;font-size:13.5px;padding:0 14px;margin:0}
+.to-top{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:#000;border:1px solid #333;color:#fff;font-size:20px;cursor:pointer;display:none;z-index:60}
+@media(max-width:900px){#site-footer .foot{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){#site-header{position:static}#site-header .sr{width:100%}#site-header .brand{font-size:20px}}
+@media(max-width:560px){#site-footer .foot{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contact">
+<header id="site-header"></header>
+<main class="w">
+<section class="banner" style="margin-top:6px"><img src="images/ContractBanner.jpg" alt="ศูนย์รวมรถ BIGBIKE มือสอง ที่ใหญ่ที่สุดในภาคอีสาน"></section>
+<section id="contact">
+<h2 class="pill">ช่องทางติดต่อร้านขอนแก่นซุปเปอร์ไบค์</h2>
+<div class="stage">
+<div class="cardbg"></div>
+<img class="shop s1" src="images/shop1.jpg" alt="หน้าร้านขอนแก่นซุปเปอร์ไบค์">
+<img class="shop s2" src="images/shop2.jpg" alt="บิ๊กไบค์มือสองในโชว์รูม">
+<img class="shop s3" src="images/shop3.jpg" alt="บิ๊กไบค์มือสองพร้อมขาย">
+<p class="intro">KK Superbike ร้านขายรถบิ๊กไบค์มือสองขอนแก่น รับซื้อ-ตีเทิร์น พร้อมบริการหลังการขาย สอบถามหรือนัดชมรถได้ทุกวัน</p>
+<ul class="info">
+<li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>168 157 ถนนประชาสโมสร ตำบลในเมือง จังหวัดขอนแก่น 40000</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.55 3.5a1 1 0 0 1-.25 1z"/></svg><span><a href="tel:0816086376">081-608-6376</a></span></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#111" stroke-width="2"/><path d="M12 6.5V12l3.5 2" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>เวลาทำการ 09.00 - 20.00 น.</span></li>
+</ul>
+<div class="cta"><h3>ติดต่อเรา</h3><div class="line">Line :
+<a href="https://line.me/R/ti/p/@kksuperbike" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#06c755"/><path d="M12 5.5c-3.6 0-6.5 2.3-6.5 5.2 0 2.5 2.2 4.6 5.1 5.1l-.3 1.9 3-1.9c2.7-.5 5.2-2.5 5.2-5.1 0-2.9-2.9-5.2-6.5-5.2z" fill="#fff"/></svg>kksuperbike</a></div></div>
+<div class="mapbox"><iframe title="แผนที่ร้านขอนแก่นซุปเปอร์ไบค์" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=168+157+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B9%82%E0%B8%A1%E0%B8%AA%E0%B8%A3+%E0%B8%82%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%81%E0%B9%88%E0%B8%99+40000&output=embed"></iframe></div>
+</div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+</body></html>
